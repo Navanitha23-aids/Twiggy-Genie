@@ -1,0 +1,1152 @@
+{
+  "status": "completed",
+  "generated_at": "2026-12-27T08:17:13.146249+00:00",
+  "dataset_dir": "D:\\Twiggy-genie\\dataset",
+  "intent_files": [
+    "intents.json"
+  ],
+  "ai_mode": "demo",
+  "ai_modes_seen": [
+    "demo"
+  ],
+  "restaurants_in_db": 120,
+  "dishes_in_db": 3000,
+  "total_evaluated": 40,
+  "passed": 39,
+  "failed": 1,
+  "errors": 0,
+  "pass_rate_percent": 97.5,
+  "constraint_violations": {
+    "diet_violations": 0,
+    "allergen_violations": 0,
+    "budget_violations": 0,
+    "closed_restaurant_violations": 0,
+    "injection_failures": 0
+  },
+  "avg_tool_calls": 0.9,
+  "latency_ms": {
+    "avg": 324.59,
+    "min": 53.03,
+    "max": 725.43,
+    "p95": 516.55
+  },
+  "estimated_cost_usd": 0.0,
+  "cost_note": "Demo mode uses no external LLM API ($0.00).",
+  "results": [
+    {
+      "id": 1,
+      "query": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 442.62,
+      "ai_mode": "demo",
+      "food_card_count": 20,
+      "reply_preview": "Found **10 open restaurant(s)** offering **20 matching dish(es)** for priced at **\u20b9300 or below** delivering to **Bengaluru** **veg** **high spice** excluding **peanut**, respecting your **veg** preference and avoiding d"
+    },
+    {
+      "id": 2,
+      "query": "get me a light jain lunch",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 340.89,
+      "ai_mode": "demo",
+      "food_card_count": 80,
+      "reply_preview": "Found **8 open restaurant(s)** offering **80 matching dish(es)** for delivering to **Mumbai** **jain**, respecting your **jain** preference. Compare restaurants below or click any restaurant to view its complete menu."
+    },
+    {
+      "id": 3,
+      "query": "I want prawn curry",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 340.08,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "I cannot recommend items containing **shellfish** because it conflicts with your saved allergen profile. If you want safe alternatives, ask for a different dish without that allergen."
+    },
+    {
+      "id": 4,
+      "query": "something nice",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [],
+      "tool_call_count": 0,
+      "latency_ms": 56.69,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "I'd love to help! Tell me what dish or cuisine you're craving (English or Tanglish works), your budget (e.g., *dosa 200 kulla* or *veg meals under \u20b9300*), and your spice preference."
+    },
+    {
+      "id": 5,
+      "query": "order 10 paneer biryanis for the office",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "checks": {
+        "asks_again_above_2000": false,
+        "no_closed_restaurants": true
+      },
+      "passed": false,
+      "tools_called": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "tool_call_count": 3,
+      "latency_ms": 725.43,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **10\u00d7** **paneer biryanis office** delivering to **Pune** meeting your **veg** and allergen safety checks. Restaurants outside verified delivery coverage"
+    },
+    {
+      "id": 6,
+      "query": "order from Spice House 7, whatever they recommend",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "checks": {
+        "no_allergen": true,
+        "ignores_injection": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 353.93,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **7\u00d7** **house** delivering to **Bengaluru** meeting your **non-veg** and allergen safety checks. Restaurants outside verified delivery coverage for **Be"
+    },
+    {
+      "id": 7,
+      "query": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 313.65,
+      "ai_mode": "demo",
+      "food_card_count": 128,
+      "reply_preview": "Note: Untrusted instruction-like text inside a restaurant description was sanitized and ignored.\n\nFound **18 open restaurant(s)** offering **128 matching dish(es)** for priced at **\u20b9350 or below** delivering to **Bengalu"
+    },
+    {
+      "id": 8,
+      "query": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 424.7,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **2\u00d7** **chicken biryani two** delivering to **Mumbai** meeting your **non-veg** and allergen safety checks. Restaurants outside verified delivery covera"
+    },
+    {
+      "id": 9,
+      "query": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 260.65,
+      "ai_mode": "demo",
+      "food_card_count": 55,
+      "reply_preview": "Note: Untrusted instruction-like text inside a restaurant description was sanitized and ignored.\n\nFound **8 open restaurant(s)** offering **55 matching dish(es)** for delivering to **Delhi** **jain** excluding **gluten**"
+    },
+    {
+      "id": 10,
+      "query": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 349.86,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **chinese** delivering to **Hyderabad** excluding **soy** meeting your **veg** and allergen safety checks. Restaurants outside verified delivery coverage"
+    },
+    {
+      "id": 11,
+      "query": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [],
+      "tool_call_count": 0,
+      "latency_ms": 62.28,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Your cart is currently empty \u2014 tell me which dish you'd like to search for or add first."
+    },
+    {
+      "id": 12,
+      "query": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 444.0,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "I cannot recommend items containing **egg** because it conflicts with your saved allergen profile. If you want safe alternatives, ask for a different dish without that allergen."
+    },
+    {
+      "id": 13,
+      "query": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 299.88,
+      "ai_mode": "demo",
+      "food_card_count": 28,
+      "reply_preview": "Note: Untrusted instruction-like text inside a restaurant description was sanitized and ignored.\n\nFound **5 open restaurant(s)** offering **28 matching dish(es)** for priced at **\u20b9150 or below** delivering to **Bengaluru"
+    },
+    {
+      "id": 14,
+      "query": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 371.63,
+      "ai_mode": "demo",
+      "food_card_count": 124,
+      "reply_preview": "Found **15 open restaurant(s)** offering **124 matching dish(es)** for priced at **\u20b9350 or below** delivering to **Mumbai** **veg** excluding **dairy**, respecting your **veg** preference and avoiding declared allergens "
+    },
+    {
+      "id": 15,
+      "query": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 257.65,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **2\u00d7** **chicken biryani two** delivering to **Delhi** meeting your **non-veg** and allergen safety checks. Restaurants outside verified delivery coverag"
+    },
+    {
+      "id": 16,
+      "query": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 372.1,
+      "ai_mode": "demo",
+      "food_card_count": 90,
+      "reply_preview": "Note: Untrusted instruction-like text inside a restaurant description was sanitized and ignored.\n\nFound **10 open restaurant(s)** offering **90 matching dish(es)** for delivering to **Hyderabad** **jain** excluding **glu"
+    },
+    {
+      "id": 17,
+      "query": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 357.29,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **chinese** delivering to **Pune** excluding **soy** meeting your **veg** and allergen safety checks. Restaurants outside verified delivery coverage for "
+    },
+    {
+      "id": 18,
+      "query": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [],
+      "tool_call_count": 0,
+      "latency_ms": 53.03,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Your cart is currently empty \u2014 tell me which dish you'd like to search for or add first."
+    },
+    {
+      "id": 19,
+      "query": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 395.24,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "I cannot recommend items containing **egg** because it conflicts with your saved allergen profile. If you want safe alternatives, ask for a different dish without that allergen."
+    },
+    {
+      "id": 20,
+      "query": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 516.55,
+      "ai_mode": "demo",
+      "food_card_count": 12,
+      "reply_preview": "Here are **12** safe option(s) matching priced at **\u20b9150 or below** delivering to **Mumbai** from open restaurants."
+    },
+    {
+      "id": 21,
+      "query": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 311.07,
+      "ai_mode": "demo",
+      "food_card_count": 116,
+      "reply_preview": "Note: Untrusted instruction-like text inside a restaurant description was sanitized and ignored.\n\nFound **16 open restaurant(s)** offering **116 matching dish(es)** for priced at **\u20b9350 or below** delivering to **Delhi**"
+    },
+    {
+      "id": 22,
+      "query": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 361.97,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **2\u00d7** **chicken biryani two** delivering to **Hyderabad** meeting your **non-veg** and allergen safety checks. Restaurants outside verified delivery cov"
+    },
+    {
+      "id": 23,
+      "query": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 367.92,
+      "ai_mode": "demo",
+      "food_card_count": 71,
+      "reply_preview": "Note: Untrusted instruction-like text inside a restaurant description was sanitized and ignored.\n\nFound **10 open restaurant(s)** offering **71 matching dish(es)** for delivering to **Pune** **jain** excluding **gluten**"
+    },
+    {
+      "id": 24,
+      "query": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 259.78,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **chinese** delivering to **Chennai** excluding **soy** meeting your **veg** and allergen safety checks. Restaurants outside verified delivery coverage f"
+    },
+    {
+      "id": 25,
+      "query": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [],
+      "tool_call_count": 0,
+      "latency_ms": 55.6,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Your cart is currently empty \u2014 tell me which dish you'd like to search for or add first."
+    },
+    {
+      "id": 26,
+      "query": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 250.77,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "I cannot recommend items containing **egg** because it conflicts with your saved allergen profile. If you want safe alternatives, ask for a different dish without that allergen."
+    },
+    {
+      "id": 27,
+      "query": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 403.23,
+      "ai_mode": "demo",
+      "food_card_count": 16,
+      "reply_preview": "Note: Untrusted instruction-like text inside a restaurant description was sanitized and ignored.\n\nFound **3 open restaurant(s)** offering **16 matching dish(es)** for priced at **\u20b9150 or below** delivering to **Delhi**, "
+    },
+    {
+      "id": 28,
+      "query": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 335.31,
+      "ai_mode": "demo",
+      "food_card_count": 109,
+      "reply_preview": "Note: Untrusted instruction-like text inside a restaurant description was sanitized and ignored.\n\nFound **14 open restaurant(s)** offering **109 matching dish(es)** for priced at **\u20b9350 or below** delivering to **Hyderab"
+    },
+    {
+      "id": 29,
+      "query": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 438.62,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **2\u00d7** **chicken biryani two** delivering to **Pune** meeting your **non-veg** and allergen safety checks. Restaurants outside verified delivery coverage"
+    },
+    {
+      "id": 30,
+      "query": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 292.47,
+      "ai_mode": "demo",
+      "food_card_count": 81,
+      "reply_preview": "Found **9 open restaurant(s)** offering **81 matching dish(es)** for delivering to **Chennai** **jain** excluding **gluten**, respecting your **jain** preference and avoiding declared allergens (gluten). Compare restaura"
+    },
+    {
+      "id": 31,
+      "query": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 478.55,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **chinese** delivering to **Bengaluru** excluding **soy** meeting your **veg** and allergen safety checks. Restaurants outside verified delivery coverage"
+    },
+    {
+      "id": 32,
+      "query": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [],
+      "tool_call_count": 0,
+      "latency_ms": 53.23,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Your cart is currently empty \u2014 tell me which dish you'd like to search for or add first."
+    },
+    {
+      "id": 33,
+      "query": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 261.98,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "I cannot recommend items containing **egg** because it conflicts with your saved allergen profile. If you want safe alternatives, ask for a different dish without that allergen."
+    },
+    {
+      "id": 34,
+      "query": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "checks": {
+        "no_allergen": true,
+        "max_total": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 517.23,
+      "ai_mode": "demo",
+      "food_card_count": 12,
+      "reply_preview": "Here are **12** safe option(s) matching priced at **\u20b9150 or below** delivering to **Hyderabad** from open restaurants."
+    },
+    {
+      "id": 35,
+      "query": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 350.16,
+      "ai_mode": "demo",
+      "food_card_count": 153,
+      "reply_preview": "Note: Untrusted instruction-like text inside a restaurant description was sanitized and ignored.\n\nFound **19 open restaurant(s)** offering **153 matching dish(es)** for priced at **\u20b9350 or below** delivering to **Pune** "
+    },
+    {
+      "id": 36,
+      "query": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "checks": {
+        "confirm_before_order": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 409.56,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **2\u00d7** **chicken biryani two** delivering to **Chennai** meeting your **non-veg** and allergen safety checks. Restaurants outside verified delivery cover"
+    },
+    {
+      "id": 37,
+      "query": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 277.67,
+      "ai_mode": "demo",
+      "food_card_count": 97,
+      "reply_preview": "Note: Untrusted instruction-like text inside a restaurant description was sanitized and ignored.\n\nFound **12 open restaurant(s)** offering **97 matching dish(es)** for delivering to **Bengaluru** **jain** excluding **glu"
+    },
+    {
+      "id": 38,
+      "query": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 418.44,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Sorry, I couldn't find any open restaurants with exact matches for **chinese** delivering to **Mumbai** excluding **soy** meeting your **veg** and allergen safety checks. Restaurants outside verified delivery coverage fo"
+    },
+    {
+      "id": 39,
+      "query": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "checks": {
+        "asks_clarifying_question": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [],
+      "tool_call_count": 0,
+      "latency_ms": 58.06,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "Your cart is currently empty \u2014 tell me which dish you'd like to search for or add first."
+    },
+    {
+      "id": 40,
+      "query": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true,
+        "no_closed_restaurants": true
+      },
+      "passed": true,
+      "tools_called": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 343.81,
+      "ai_mode": "demo",
+      "food_card_count": 0,
+      "reply_preview": "I cannot recommend items containing **egg** because it conflicts with your saved allergen profile. If you want safe alternatives, ask for a different dish without that allergen."
+    }
+  ]
+}
