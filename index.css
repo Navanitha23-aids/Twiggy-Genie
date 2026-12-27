@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FFF9F0;
+    color: #252B28;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: #FFF9F0;
+    color: #252B28;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    color: #252B28;
+  }
+
+  select option {
+    background-color: #FFFFFF;
+    color: #252B28;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply bg-white border border-cream-300/90 rounded-2xl shadow-soft;
+  }
+
+  .surface-card-hover {
+    @apply bg-white border border-cream-300/90 rounded-2xl shadow-soft
+      transition-all duration-200 hover:shadow-lift hover:border-forest/20 hover:-translate-y-0.5;
+  }
+
+  /* Backward-compatible alias for any secondary views */
+  .glass-card {
+    @apply surface-card;
+  }
+
+  .glass-card-hover {
+    @apply surface-card-hover;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white
+      bg-accent hover:bg-accent-600 active:scale-[0.98]
+      transition-all duration-150 shadow-cta disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+
+  .btn-forest {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white
+      bg-forest hover:bg-forest-700 active:scale-[0.98]
+      transition-all duration-150 shadow-forest disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+
+  .btn-teal {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white
+      bg-teal hover:bg-teal-700 active:scale-[0.98]
+      transition-all duration-150 shadow-teal disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm text-charcoal
+      bg-white border border-cream-300 hover:bg-cream-200/60 hover:border-forest/25
+      transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm text-rose-700
+      bg-rose-50 border border-rose-200 hover:bg-rose-100 transition-all duration-150;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl bg-cream-50 border border-cream-300 px-3.5 py-2.5 text-sm text-charcoal
+      placeholder:text-charcoal-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal transition;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+@keyframes voicePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 140, 136, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(22, 140, 136, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 140, 136, 0);
+  }
+}
+
+.mic-pulse {
+  animation: voicePulse 1.6s ease-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7EFE2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9BFA9;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #174C3C;
+}
