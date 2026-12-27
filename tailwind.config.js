@@ -1,0 +1,71 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        cream: {
+          DEFAULT: '#FFF9F0',
+          50: '#FFFCF7',
+          100: '#FFF9F0',
+          200: '#F7EFE2',
+          300: '#EDE2D0',
+        },
+        forest: {
+          DEFAULT: '#174C3C',
+          950: '#0C2920',
+          900: '#113A2D',
+          800: '#174C3C',
+          700: '#1E614D',
+          600: '#26785F',
+          100: '#E3EFEA',
+          50: '#F1F7F4',
+        },
+        teal: {
+          DEFAULT: '#168C88',
+          900: '#0B4B49',
+          800: '#0F625F',
+          700: '#127874',
+          600: '#168C88',
+          500: '#1BA8A3',
+          100: '#DFF3F2',
+          50: '#EFF9F8',
+        },
+        accent: {
+          DEFAULT: '#F28C38',
+          700: '#C96519',
+          600: '#DF7722',
+          500: '#F28C38',
+          400: '#F6A35E',
+          100: '#FDECD9',
+          50: '#FEF5EB',
+        },
+        charcoal: {
+          DEFAULT: '#252B28',
+          900: '#191D1B',
+          800: '#252B28',
+          700: '#3C4540',
+          600: '#56615B',
+          500: '#6E7A74',
+          400: '#8E9993',
+          300: '#BDC5C0',
+          200: '#DCE1DD',
+          100: '#EEF1EE',
+        },
+      },
+      fontFamily: {
+        sans: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'DM Sans', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        soft: '0 2px 12px -2px rgba(23, 76, 60, 0.06), 0 1px 3px rgba(37, 43, 40, 0.04)',
+        card: '0 6px 24px -6px rgba(23, 76, 60, 0.09), 0 2px 6px -2px rgba(37, 43, 40, 0.04)',
+        lift: '0 14px 36px -10px rgba(23, 76, 60, 0.14), 0 4px 10px -2px rgba(37, 43, 40, 0.05)',
+        cta: '0 6px 18px -4px rgba(242, 140, 56, 0.42)',
+        teal: '0 8px 22px -6px rgba(22, 140, 136, 0.35)',
+        forest: '0 8px 24px -6px rgba(23, 76, 60, 0.28)',
+      },
+    },
+  },
+  plugins: [],
+};
